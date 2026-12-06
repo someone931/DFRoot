@@ -9,7 +9,7 @@
 #include <unistd.h>
 
 #define BLKROSET   0x125d
-#define KSUD_STAGE "/data/user_de/0/df.root/ksud"
+#define MAND_STAGE "/data/user_de/0/df.root/mand"
 #define KSUD       "/data/adb/ksud"
 #define PREFS_PATH "/data/user_de/0/df.root/shared_prefs/dfroot.xml"
 #define MODULES_DIR "/data/adb/modules"
@@ -139,7 +139,7 @@ static int late_load_running(void)
         buf[n] = '\0';
         for (int i = 0; i < n; i++)
             if (!buf[i]) buf[i] = ' ';
-        if (strstr(buf, "ksud") && strstr(buf, "late-load")) {
+        if (strstr(buf, "mand") && strstr(buf, "late-load")) {
             found = 1;
             break;
         }
@@ -220,11 +220,12 @@ int main(void)
     }
 
     touch("/dev/dfm5");    
-    if (run_ctx(NULL, (char *[]){ KSUD_STAGE, "late-load", "--package-name", su_manager, NULL }) == 0) {
+    if (run_ctx(NULL, (char *[]){ MAND_STAGE, "late-load", "--package-name", su_manager, NULL }) == 0) {
         touch("/dev/dfm6");
-        if (soft_reboot) {
-            while (late_load_running()) sleep(1);
-            run_ctx("u:r:ksu:s0", (char *[]){ KSUD, "soft-reboot", NULL });
+//        if (soft_reboot) {
+//            while (late_load_running()) sleep(1);
+//            run_ctx("u:r:ksu:s0", (char *[]){ KSUD, "soft-reboot", NULL });
+// find a fix for it later
         }
     } else {
         touch("/dev/dfme2");
