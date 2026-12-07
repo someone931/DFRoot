@@ -226,7 +226,7 @@ int main(void)
 //            while (late_load_running()) sleep(1);
 //            run_ctx("u:r:ksu:s0", (char *[]){ KSUD, "soft-reboot", NULL });
 // find a fix for it later
-        }
+//        }
     } else {
         touch("/dev/dfme2");
     }
